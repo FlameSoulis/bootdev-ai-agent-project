@@ -1,5 +1,24 @@
 import os
-from .config import *
+from config import *
+from google.genai import types
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Write the specified content to specified file, constrained to the working directory. Contents will overwrite original file's contents.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path to the desired file to read the contents of.",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The content to be written to file.",
+            ),
+        },
+    ),
+)
 
 def write_file(working_directory, file_path, content):
 	try:
